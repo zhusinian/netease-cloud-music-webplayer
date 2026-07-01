@@ -1,0 +1,56 @@
+{
+  "name": "netease-cloud-music-webplayer",
+  "version": "1.0.0",
+  "description": "Electron desktop wrapper for Netease Cloud Music web player",
+  "main": "lib/main.js",
+  "author": "Jia Hao",
+  "license": "MIT",
+  "keywords": [
+    "desktop",
+    "electron",
+    "netease-cloud-music"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack:dir": "electron-builder --dir",
+    "dist:deb": "electron-builder --linux deb"
+  },
+  "dependencies": {
+    "electron-context-menu": "^3.6.1",
+    "electron-dl": "^3.5.0",
+    "electron-squirrel-startup": "^1.0.0",
+    "electron-window-state": "^5.0.3",
+    "loglevel": "^1.8.1",
+    "source-map-support": "^0.5.21"
+  },
+  "devDependencies": {
+    "electron": "^25.7.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.zhusinian.netease-cloud-music-webplayer",
+    "productName": "Netease Cloud Music Webplayer",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "buildResources": ".",
+      "output": "dist"
+    },
+    "files": [
+      "lib/**/*",
+      "inject/**/*",
+      "nativefier.json",
+      "icon.png",
+      "package.json",
+      "npm-shrinkwrap.json"
+    ],
+    "linux": {
+      "category": "AudioVideo",
+      "target": [
+        "deb"
+      ],
+      "icon": "icon.png",
+      "executableName": "netease-cloud-music-webplayer"
+    }
+  }
+}
